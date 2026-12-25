@@ -26,6 +26,7 @@ Connects to:
 package cli
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/signal"
@@ -67,7 +68,7 @@ func Execute() {
 
 func run() error {
 	ctx, cancel := signal.NotifyContext(
-		rootCmd.Context(), os.Interrupt, syscall.SIGTERM,
+		context.Background(), os.Interrupt, syscall.SIGTERM,
 	)
 	defer cancel()
 
