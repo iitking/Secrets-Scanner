@@ -54,7 +54,9 @@ func runScan(cmd *cobra.Command, args []string) error {
 		path = args[0]
 	}
 
-	ui.PrintBanner()
+	if format == "" || format == "terminal" {
+		ui.PrintBanner()
+	}
 
 	reg := rules.NewRegistry()
 	rules.RegisterBuiltins(reg)
@@ -71,7 +73,7 @@ func executeScan(
 	src source.Source,
 ) error {
 	spin := ui.NewSpinner("Scanning for secrets...")
-	if !verbose {
+	if !verbose && (format == "" || format == "terminal") {
 		spin.Start()
 	}
 
@@ -98,7 +100,9 @@ func executeScan(
 func checkHIBP(ctx context.Context, result *types.ScanResult) {
 	client := hibp.NewClient()
 	spin := ui.NewSpinner("Checking HIBP breach database...")
-	spin.Start()
+	if format == "" || format == "terminal" {
+		spin.Start()
+	}
 	defer spin.Stop()
 
 	for i := range result.Findings {
